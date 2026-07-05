@@ -85,19 +85,19 @@ canvas {
 }
 
 .menu-card {
-  width: min(480px, 100%);
-  padding: 32px;
+  width: min(340px, 100%);
+  padding: 20px 24px;
   color: white;
   background: rgba(17, 21, 30, 0.96);
   border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: 20px;
+  border-radius: 16px;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
 }
 
 .menu-label {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   color: #9bb9ff;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: bold;
   letter-spacing: 2px;
   text-align: center;
@@ -105,49 +105,51 @@ canvas {
 
 .menu-card h1 {
   margin: 0;
-  font-size: clamp(34px, 7vw, 52px);
+  font-size: clamp(26px, 6vw, 38px);
 }
 
 #menu-description {
-  margin: 12px 0 24px;
+  margin: 10px 0 20px;
   color: rgba(255, 255, 255, 0.72);
-  line-height: 1.6;
+  line-height: 1.5;
+  font-size: 13px;
 }
 
 .control-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 24px;
+  gap: 8px;
+  margin-bottom: 20px;
 }
 
 .control-list div {
-  padding: 13px;
+  padding: 10px;
   background: rgba(255, 255, 255, 0.055);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 .control-list span {
   color: #dfe7ff;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: bold;
 }
 
 .control-list p {
-  margin: 5px 0 0;
+  margin: 4px 0 0;
   color: rgba(255, 255, 255, 0.6);
-  font-size: 12px;
+  font-size: 11px;
 }
 
 #play-button {
   width: 100%;
-  min-height: 52px;
+  min-height: 44px;
   color: #10131a;
+  font-size: 14px;
   font-weight: bold;
   background: #ffffff;
   border: 0;
-  border-radius: 12px;
+  border-radius: 10px;
   cursor: pointer;
   transition:
     transform 0.15s ease,

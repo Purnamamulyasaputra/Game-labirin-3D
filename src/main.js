@@ -22,7 +22,7 @@ const crosshair = document.querySelector('#crosshair');
 const gameInformation = document.querySelector('#game-information');
 
 // KONFIGURASI DASAR
-const MODEL_URL = '/models/labirin2.glb';
+const MODEL_URL = './models/labirin2.glb';
 
 const PLAYER = {
   movementSpeed: 4,
@@ -136,12 +136,12 @@ scene.fog = new THREE.Fog(0x010205, 4, 30);
 
 // Environment / Skybox
 const gambar = new THREE.TextureLoader();
-const px = gambar.load('/img/px.png');
-const nx = gambar.load('/img/nx.png');
-const py = gambar.load('/img/py.png');
-const ny = gambar.load('/img/ny.png');
-const pz = gambar.load('/img/pz.png');
-const nz = gambar.load('/img/nz.png');
+const px = gambar.load('./img/px.png');
+const nx = gambar.load('./img/nx.png');
+const py = gambar.load('./img/py.png');
+const ny = gambar.load('./img/ny.png');
+const pz = gambar.load('./img/pz.png');
+const nz = gambar.load('./img/nz.png');
 
 const ruangan = new THREE.BoxGeometry(1000, 1000, 1000);
 const ruangDalam = [
@@ -287,7 +287,7 @@ const scarySound = new THREE.Audio(audioListener);
 const audioLoader = new THREE.AudioLoader();
 
 audioLoader.load(
-  '/sound/scary.mp3',
+  './sound/scary.mp3',
   (buffer) => {
     scarySound.setBuffer(buffer);
     scarySound.setLoop(true);
@@ -839,15 +839,17 @@ playButton.addEventListener('click', () => {
   if (!modelLoaded) return;
 
   if (audioListener.context.state === 'suspended') {
-    audioListener.context.resume();
+    audioListener.context.resume().then(() => {
+      startScarySound();
+    });
+  } else {
+    startScarySound();
   }
 
   if (!gameStarted) {
     gameStarted = true;
     resetPlayerPosition();
   }
-
-  startScarySound();
 
   previewControls.enabled = false;
   flashlight.visible = guiParameters.flashlightEnabled;
