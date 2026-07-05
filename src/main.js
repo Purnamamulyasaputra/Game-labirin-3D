@@ -839,11 +839,7 @@ playButton.addEventListener('click', () => {
   if (!modelLoaded) return;
 
   if (audioListener.context.state === 'suspended') {
-    audioListener.context.resume().then(() => {
-      startScarySound();
-    });
-  } else {
-    startScarySound();
+    audioListener.context.resume();
   }
 
   if (!gameStarted) {
@@ -861,12 +857,19 @@ playerControls.addEventListener('lock', () => {
   hideGameMenu();
   flashlight.visible = guiParameters.flashlightEnabled;
   resetKeyboard();
+  if (gameStarted) {
+    startScarySound();
+  }
 });
 
 playerControls.addEventListener('unlock', () => {
   resetKeyboard();
   if (!gameStarted) return;
   if (isMapView) return;
+
+  if (scarySound.isPlaying) {
+    scarySound.pause();
+  }
 
   showGameMenu({
     title: 'Permainan Dijeda',
