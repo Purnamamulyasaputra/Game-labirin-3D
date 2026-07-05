@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Labirin 3D</title>
+</head>
+
+<body>
+  <div id="loading">
+    <div class="loading-box">
+      <h2>Memuat Labirin</h2>
+      <p id="loading-text">0%</p>
+    </div>
+  </div>
+
+  <div id="game-menu">
+    <div class="menu-card">
+      <p class="menu-label">UAS Pemograman Grafis - Purnama Mulya Saputra (2341064)</p>
+      <h1 id="menu-title"> Game Labirin 3D</h1>
+      <p id="menu-description"> Temukan jalan keluar dari labirin. </p>
+
+      <div class="control-list">
+        <div>
+          <span>W A S D</span>
+          <p>Bergerak</p>
+        </div>
+
+        <div>
+          <span>Mouse</span>
+          <p>Melihat sekitar</p>
+        </div>
+
+        <div>
+          <span>Esc</span>
+          <p>Jeda permainan</p>
+        </div>
+
+        <div>
+          <span>F</span>
+          <p>untuk menyalakan atau mematikan senter</p>
+        </div>
+
+        <div>
+          <span>K</span>
+          <p>untuk menandai tembok</p>
+        </div>
+
+        <div>
+          <span>R</span>
+          <p>Kembali ke awal</p>
+        </div>
+
+        <div>
+          <span>M</span>
+          <p>Melihat Map</p>
+        </div>
+      </div>
+
+      <button id="play-button" type="button" disabled> Menunggu model...</button>
+
+      <p class="menu-note"> Klik tombol untuk mengaktifkan kontrol mouse.</p>
+    </div>
+  </div>
+
+  <div id="crosshair" class="hidden">
+    <span></span>
+  </div>
+
+  <div id="game-information" class="hidden">
+    <strong>Labirin Gelap</strong>
+    <span>W A S D untuk bergerak</span>
+    <span>Mouse untuk melihat</span>
+    <span>K untuk menandai tembok</span>
+    <span>F untuk menyalakan atau mematikan senter</span>
+    <span>Esc untuk jeda</span>
+    <span>R untuk kembali ke awal</span>
+  </div>
+
+  <div id="uiKeyText" class="hidden"></div>
+
+  <div id="app">
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
